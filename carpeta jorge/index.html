@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual Corporativo — JLM Diseño y Vinilo</title>
+<meta name="description" content="Manual de Identidad Corporativa oficial de JLM Diseño y Vinilo.">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@700&f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0e11;
+  --accent: #b37a32;
+  --accent-glow: rgba(179,122,50,0.4);
+  --text: #f2f2f2;
+  --muted: #8a8f96;
+  --dark: #111216;
+  --panel: rgba(17, 18, 22, 0.85);
+}
+
+/* --- RESET & BASE --- */
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: var(--bg); color: var(--text); font-family: "Satoshi", sans-serif;
+  height: 100vh; width: 100%; overflow: hidden;
+  display: flex; justify-content: center; align-items: center;
+}
+
+/* --- SCROLLBAR PERSONALIZADO --- */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* --- FONDO ANIMADO --- */
+.pattern {
+  position: absolute; inset: 0; font-family: "Clash Display", sans-serif;
+  font-size: calc(10rem + 8vw); letter-spacing: 0.05em; color: rgba(179,122,50,0.03);
+  white-space: nowrap; animation: move 60s linear infinite; pointer-events: none;
+  text-transform: uppercase; z-index: -1; user-select: none;
+}
+@keyframes move { 0%{transform:translateX(0)} 100%{transform:translateX(-20%)} }
+
+/* --- INTRO SCREEN --- */
+#introContainer { text-align: center; z-index: 10; transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1); width: 90%; }
+.logo { width: 400px; max-width: 80vw; opacity: 0; transform: scale(0.9); animation: fadeInScale 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 0.2s; }
+@keyframes fadeInScale { to { opacity: 1; transform: scale(1); } }
+
+h1 { font-family: "Clash Display", sans-serif; font-size: clamp(2.5rem, 6vw, 5rem); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 1rem; }
+h1 span { color: var(--accent); display: block; font-size: 0.5em; letter-spacing: 0.2em; margin-top: 0.5rem; color: var(--muted); }
+
+.subtitle { margin-top: 2rem; color: var(--muted); max-width: 600px; margin-inline: auto; line-height: 1.6; font-size: 1.1rem; opacity: 0.8; }
+.divider { width: 60px; height: 2px; background: var(--accent); margin: 2rem auto; opacity: 0.7; }
+
+#startButton {
+  background: transparent; color: var(--accent); border: 1px solid var(--accent);
+  padding: 16px 40px; cursor: pointer; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.15em; transition: all 0.3s ease; font-size: 0.9rem;
+  position: relative; overflow: hidden;
+}
+#startButton::before {
+  content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+  background: var(--accent); transition: all 0.4s ease; z-index: -1;
+}
+#startButton:hover { color: #000; box-shadow: 0 0 20px var(--accent-glow); }
+#startButton:hover::before { left: 0; }
+
+/* --- DASHBOARD (MAIN APP) --- */
+#dashboard {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex;
+  opacity: 0; transform: scale(0.95); pointer-events: none; visibility: hidden;
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  backdrop-filter: blur(10px);
+}
+
+/* Estado activo del dashboard */
+body.menu-active #dashboard { opacity: 1; transform: scale(1); pointer-events: all; visibility: visible; }
+body.menu-active #introContainer { opacity: 0; transform: translateY(-50px) scale(0.9); pointer-events: none; }
+
+/* Sidebar */
+#sidebar {
+  width: 320px; background: var(--panel); border-right: 1px solid rgba(255,255,255,0.05);
+  padding: 3rem 0; overflow-y: auto; display: flex; flex-direction: column; flex-shrink: 0;
+}
+#sidebar h2 { 
+  color: var(--text); font-family: "Clash Display", sans-serif; font-size: 1.2rem; 
+  padding: 0 2rem 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.05); letter-spacing: 0.05em;
+}
+#menuList { list-style: none; margin-top: 1rem; }
+#menuList li {
+  padding: 1.2rem 2rem; cursor: pointer; border-left: 3px solid transparent;
+  color: var(--muted); transition: all 0.3s; font-size: 0.95rem; font-weight: 500;
+}
+#menuList li:hover { background: rgba(255,255,255,0.03); color: var(--text); }
+#menuList li.active { border-left-color: var(--accent); background: linear-gradient(90deg, rgba(179,122,50,0.1) 0%, transparent 100%); color: var(--accent); }
+
+/* Content Area */
+#content { flex: 1; padding: 4rem 6rem; overflow-y: auto; position: relative; }
+.content-inner { animation: fadeUp 0.6s ease forwards; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+#content h3 { font-family: "Clash Display", sans-serif; font-size: 3rem; margin-bottom: 0.5rem; color: var(--text); line-height: 1.1; }
+#content .section-subtitle { display: block; margin-bottom: 2.5rem; color: var(--accent); font-weight: 500; letter-spacing: 0.05em; }
+
+#content p { line-height: 1.8; margin-bottom: 1.5rem; max-width: 800px; color: #ccc; font-size: 1.05rem; }
+#content strong { color: #fff; font-weight: 600; }
+
+/* Imágenes dentro del contenido */
+.content-img-wrapper {
+  margin: 3rem 0; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4); transition: transform 0.3s; cursor: zoom-in;
+}
+.content-img-wrapper:hover { transform: translateY(-5px); border-color: var(--accent); }
+#content img { width: 100%; display: block; }
+
+/* Paleta de Colores Interactiva */
+.color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+.color-card {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 8px; overflow: hidden; transition: all 0.3s; cursor: pointer; position: relative;
+}
+.color-card:hover { transform: translateY(-5px); border-color: var(--muted); }
+.color-preview { height: 140px; width: 100%; }
+.color-info { padding: 1.5rem; }
+.color-name { display: block; font-weight: 700; color: #fff; margin-bottom: 0.2rem; }
+.color-hex { color: var(--muted); font-family: monospace; font-size: 0.9rem; }
+.copy-hint {
+  position: absolute; inset: 0; background: rgba(0,0,0,0.7); display: flex;
+  justify-content: center; align-items: center; opacity: 0; transition: 0.2s;
+  color: #fff; font-weight: 600; letter-spacing: 1px; font-size: 0.8rem;
+}
+.color-card:hover .copy-hint { opacity: 1; }
+
+/* Botón Volver */
+.back-button {
+  position: fixed; top: 2rem; right: 2rem; background: rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.2); color: var(--text);
+  width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s; z-index: 100; opacity: 0; pointer-events: none;
+}
+.menu-active .back-button { opacity: 1; pointer-events: all; }
+.back-button:hover { background: var(--accent); border-color: var(--accent); color: #000; transform: rotate(90deg); }
+
+/* Toast Notification */
+#toast {
+  position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
+  background: var(--accent); color: #000; padding: 12px 24px; border-radius: 50px;
+  font-weight: 700; opacity: 0; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 2000; box-shadow: 0 10px 30px rgba(0,0,0,0.5); pointer-events: none;
+}
+#toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* Lightbox */
+#lightbox {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 5000;
+  display: flex; justify-content: center; align-items: center; opacity: 0;
+  pointer-events: none; transition: opacity 0.3s; backdrop-filter: blur(5px);
+}
+#lightbox.active { opacity: 1; pointer-events: all; }
+#lightbox img { max-width: 90%; max-height: 90vh; border-radius: 4px; box-shadow: 0 0 50px rgba(0,0,0,0.5); transform: scale(0.9); transition: transform 0.3s; }
+#lightbox.active img { transform: scale(1); }
+#lightbox-close { position: absolute; top: 30px; right: 30px; color: #fff; font-size: 2rem; cursor: pointer; opacity: 0.7; }
+#lightbox-close:hover { opacity: 1; }
+
+/* Responsive */
+@media (max-width: 968px) {
+  #dashboard { flex-direction: column; }
+  #sidebar { width: 100%; height: auto; max-height: 30vh; padding: 1rem 0; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  #content { padding: 2rem; }
+  #content h3 { font-size: 2rem; }
+  .color-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+}
+</style>
+</head>
+<body>
+
+<div class="pattern">JLM JLM JLM JLM JLM JLM JLM JLM</div>
+
+<div id="introContainer">
+  <img class="logo" src="https://i.postimg.cc/0yj1VzmW/logo-JLM-removebg-preview.png" alt="JLM Diseño y Vinilo">
+  <h1>JLM <span>Diseño y Vinilo</span></h1>
+  <p class="subtitle">Manual de Identidad Corporativa v1.0</p>
+  <div class="divider"></div>
+  <button id="startButton">Ingresar al Manual</button>
+</div>
+
+<div id="dashboard">
+  <div id="sidebar">
+    <h2>Índice</h2>
+    <ul id="menuList">
+      <li data-section="identidad" class="active">1. La Marca</li>
+      <li data-section="concepto">2. Concepto Logotipo</li>
+      <li data-section="modulacion">3. Construcción</li>
+      <li data-section="proteccion">4. Área de Respeto</li>
+      <li data-section="colores">5. Sistema de Color</li>
+      <li data-section="tipografia">6. Tipografía</li>
+      <li data-section="usos">7. Usos Correctos</li>
+      <li data-section="aplicaciones">8. Aplicaciones</li>
+    </ul>
+  </div>
+  
+  <div id="content">
+    </div>
+</div>
+
+<button class="back-button" title="Salir">✕</button>
+<div id="toast">Color copiado</div>
+
+<div id="lightbox">
+    <span id="lightbox-close">×</span>
+    <img id="lightbox-img" src="" alt="Zoom">
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Elementos DOM
+  const body = document.body;
+  const startBtn = document.getElementById('startButton');
+  const backBtn = document.querySelector('.back-button');
+  const menuItems = document.querySelectorAll('#menuList li');
+  const content = document.getElementById('content');
+  const toast = document.getElementById('toast');
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxClose = document.getElementById('lightbox-close');
+
+  // Datos del Manual
+  const sections = {
+    identidad: {
+      title: "1. La Marca",
+      subtitle: "Esencia y Valores",
+      html: `
+        <p>La identidad de <strong>JLM Diseño y Vinilo</strong> transmite profesionalismo, precisión y exclusividad en el sector del detailing y personalización automotriz.</p>
+        <p>Nuestra marca no solo decora vehículos; los transforma y protege. Cada aplicación visual debe respetar nuestra máxima de "Elegancia Minimalista" y alto contraste.</p>
+        <div class="content-img-wrapper" onclick="openLightbox(this)">
+            <img src="https://i.postimg.cc/0yj1VzmW/logo-JLM-removebg-preview.png" alt="Logo Principal">
+        </div>
+      `
+    },
+    concepto: {
+      title: "2. Concepto",
+      subtitle: "Génesis del Logotipo",
+      html: `
+        <p>El isotipo nace de la fusión de las iniciales "JLM" entrelazadas con formas que evocan escudos y aerodinámica. Representa la dualidad de nuestro servicio: <strong>Protección (Vinilo PPF)</strong> y <strong>Estética (Diseño)</strong>.</p>
+        <p>Se ha optado por una tipografía geométrica sólida para denotar estabilidad y confianza técnica.</p>
+      `
+    },
+    modulacion: {
+      title: "3. Construcción",
+      subtitle: "Retícula y Proporciones",
+      html: `
+        <p>Para garantizar la perfecta reproducción del logotipo en cualquier soporte, se ha establecido una pauta de construcción basada en el módulo "X".</p>
+        <div class="content-img-wrapper" onclick="openLightbox(this)">
+            <img src="https://i.postimg.cc/xdKRqtwc/1763123382440.png" alt="Retícula de Construcción">
+        </div>
+      `
+    },
+    proteccion: {
+      title: "4. Área de Respeto",
+      subtitle: "Espacio Vital",
+      html: `
+        <p>El área de protección asegura la legibilidad del logotipo separándolo de otros elementos gráficos. Este espacio equivale a la altura de la letra "J" alrededor de todo el perímetro.</p>
+        <p style="border-left: 2px solid var(--accent); padding-left: 1rem; color: var(--muted);">Ningún texto, fotografía o borde de página puede invadir este espacio invisible.</p>
+      `
+    },
+    colores: {
+      title: "5. Sistema de Color",
+      subtitle: "Paleta Corporativa",
+      html: `
+        <p>Nuestros colores son una declaración de intenciones. Haz clic en cualquier tarjeta para copiar el código HEX.</p>
+        <div class="color-grid">
+          <div class="color-card" onclick="copyColor('#b37a32')">
+            <div class="color-preview" style="background:#b37a32;"></div>
+            <div class="color-info">
+              <span class="color-name">JLM Copper</span>
+              <span class="color-hex">#b37a32</span>
+            </div>
+            <div class="copy-hint">COPIAR</div>
+          </div>
+          <div class="color-card" onclick="copyColor('#0d0e11')">
+            <div class="color-preview" style="background:#0d0e11;"></div>
+            <div class="color-info">
+              <span class="color-name">Rich Black</span>
+              <span class="color-hex">#0d0e11</span>
+            </div>
+            <div class="copy-hint">COPIAR</div>
+          </div>
+          <div class="color-card" onclick="copyColor('#f2f2f2')">
+            <div class="color-preview" style="background:#f2f2f2; border-bottom:1px solid #333;"></div>
+            <div class="color-info">
+              <span class="color-name">Off White</span>
+              <span class="color-hex">#f2f2f2</span>
+            </div>
+            <div class="copy-hint">COPIAR</div>
+          </div>
+          <div class="color-card" onclick="copyColor('#8a8f96')">
+            <div class="color-preview" style="background:#8a8f96;"></div>
+            <div class="color-info">
+              <span class="color-name">Tech Grey</span>
+              <span class="color-hex">#8a8f96</span>
+            </div>
+            <div class="copy-hint">COPIAR</div>
+          </div>
+        </div>
+      `
+    },
+    tipografia: {
+      title: "6. Tipografía",
+      subtitle: "La Voz de la Marca",
+      html: `
+        <p><strong>Titulares (Clash Display):</strong> Usada para encabezados de alto impacto. Moderna, tecnológica y elegante.</p>
+        <p><strong>Cuerpo (Satoshi):</strong> Usada para textos largos y lectura. Geométrica, limpia y altamente legible.</p>
+        <div style="margin-top:2rem; font-family:'Clash Display', sans-serif; font-size:2.5rem; color:var(--accent);">Aa Bb Cc 123</div>
+        <div style="font-family:'Satoshi', sans-serif; font-size:1.2rem; color:var(--text);">El veloz murciélago hindú comía feliz cardillo y kiwi. La cigüeña tocaba el saxofón detrás del palenque de paja.</div>
+      `
+    },
+    usos: {
+      title: "7. Usos",
+      subtitle: "Normativa Visual",
+      html: `
+        <p>Es vital mantener la integridad visual de la marca. A continuación se listan prácticas aceptadas y prohibidas.</p>
+        <ul style="margin-left:1.5rem; color:#ccc; line-height:1.8;">
+            <li>✅ Usar el logo en blanco sobre fondos oscuros (fotografía o negro).</li>
+            <li>✅ Usar la versión en negro únicamente sobre fondos muy claros.</li>
+            <li>❌ No deformar, estirar o cambiar las proporciones.</li>
+            <li>❌ No aplicar sombras paralelas (drop shadow) al logotipo.</li>
+        </ul>
+      `
+    },
+    aplicaciones: {
+      title: "8. Aplicaciones",
+      subtitle: "La Marca en el Mundo Real",
+      html: `
+        <p>Ejemplos de cómo la marca cobra vida en vehículos, uniformes y papelería.</p>
+        <p><em>(Imágenes de mockups pendientes de sesión fotográfica)</em></p>
+      `
+    }
+  };
+
+  // --- FUNCIONES ---
+
+  // Navegación
+  function loadSection(key) {
+    const data = sections[key];
+    if(!data) return;
+    
+    // Efecto fade-out/in simple reemplazando HTML
+    const htmlContent = `
+      <div class="content-inner">
+        <h3>${data.title}</h3>
+        <span class="section-subtitle">${data.subtitle}</span>
+        ${data.html}
+      </div>
+    `;
+    content.innerHTML = htmlContent;
+    content.scrollTop = 0;
+  }
+
+  // Iniciar App
+  startBtn.onclick = () => {
+    body.classList.add('menu-active');
+    loadSection('identidad'); // Cargar primera sección
+  };
+
+  // Salir App
+  backBtn.onclick = () => {
+    body.classList.remove('menu-active');
+  };
+
+  // Click en Menú
+  menuItems.forEach(item => {
+    item.onclick = function() {
+      // Remover clase activa de todos
+      menuItems.forEach(li => li.classList.remove('active'));
+      // Activar actual
+      this.classList.add('active');
+      // Cargar contenido
+      loadSection(this.dataset.section);
+    };
+  });
+
+  // Copiar Color (Global function hack for inline onclick)
+  window.copyColor = function(hex) {
+    navigator.clipboard.writeText(hex).then(() => {
+      toast.textContent = `Copiado: ${hex}`;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    });
+  };
+
+  // Lightbox Functions
+  window.openLightbox = function(element) {
+    const img = element.querySelector('img');
+    if(img) {
+      lightboxImg.src = img.src;
+      lightbox.classList.add('active');
+    }
+  };
+
+  lightbox.onclick = (e) => {
+    if(e.target !== lightboxImg) lightbox.classList.remove('active');
+  };
+});
+</script>
+</body>
+</html>
